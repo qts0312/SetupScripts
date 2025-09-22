@@ -1,3 +1,5 @@
+set +x
+
 sudo apt update
 
 # install docker
@@ -44,34 +46,3 @@ export GOPATH=$HOME/go
 export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 EOF
 go version
-
-# rpctest
-rm -rf ~/*
-mkdir go
-cd go
-mkdir src bin pkg
-cd src
-mkdir github.com
-cd github.com
-mkdir rpctest-project
-cat << EOF >> ~/.gitconfig
-[url "git@github.com:"]
-    insteadOf = https://github.com/
-EOF
-
-go env -w GOPRIVATE='github.com/rpctest-project/*'
-go env -w GONOPROXY='github.com/rpctest-project/*'
-go env -w GONOSUMDB='github.com/rpctest-project/*'
-
-# Optinal Python
-sudo apt install -y make build-essential libssl-dev zlib1g-dev \
-libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm \
-libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
-curl https://pyenv.run | bash
-echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
-echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
-echo 'eval "$(pyenv init -)"' >> ~/.bashrc
-exec "$SHELL"
-
-pyenv install 3.12
-pyenv rehash
