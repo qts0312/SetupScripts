@@ -33,7 +33,9 @@ chmod +x "${DEST_DIR}/docker-buildx"
 docker buildx version
 
 # install helm
-curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm.sh | bash
+wget https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
+tar -zxvf helm-v3.19.0-linux-amd64.tar.gz
+sudo mv linux-amd64/helm /usr/local/bin/helm
 helm version
 
 # install go 1.23.6
